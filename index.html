@@ -212,7 +212,7 @@ footer{grid-column:1/-1;color:var(--mut);font-size:14px;padding-top:8px;display:
     </div>
     <label class="fl">Что нужно сделать <span class="opt">— можно коротко</span><textarea class="in" id="fText" name="text" rows="4" maxlength="2000" placeholder="Например: сайт для кафе с меню и бронированием столиков"></textarea></label>
     <input type="text" name="website" id="fHp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-    <label class="ck"><input type="checkbox" id="fOk"><span>Согласен(на) на обработку моих данных, чтобы со мной связались по этой заявке. Заявка передаётся письмом через сервис FormSubmit</span></label>
+    <label class="ck"><input type="checkbox" id="fOk"><span>Согласен(на) на обработку моих данных, чтобы со мной связались по этой заявке. Заявка передаётся письмом через сервис Web3Forms</span></label>
     <div class="frow"><button class="btn pri" id="fSend" type="submit">Отправить заявку</button><span class="fmsg" id="fMsg" role="status"></span></div>
   </form>
   <div class="done glass" id="fDone" hidden><div class="n">✓</div><h3>Заявка отправлена</h3><p>Спасибо! Мы свяжемся с вами в ближайшее время.</p><button class="btn" data-home>На главную</button></div>
@@ -239,8 +239,8 @@ document.getElementById('steps').innerHTML=[
   ['Разработка','Доводим до готового: данные, вход, дизайн, документы.','от 1 недели'],
   ['Запуск','Ставим на хостинг, подключаем домен, учим пользоваться и поддерживаем.','и дальше']
 ].map(([t,d,s],i)=>`<div class="step glass"><div class="n">${i+1}</div><h3>${t}</h3><p>${d}</p><span class="t">${s}</span></div>`).join('');
-/* форма заявки: приходит письмом на почту через FormSubmit. LEAD_TO — почта или код, который выдаёт FormSubmit */
-const LEAD_TO='';
+/* форма заявки: приходит письмом на почту через Web3Forms. LEAD_TO — публичный ключ формы (access key) */
+const LEAD_TO='9090c128-a9b1-4597-9f56-aaa3c85c28b2';
 const WAYS=[['phone','Телефон','+7 900 000-00-00','tel'],['telegram','Telegram','@ваш_ник','text'],['whatsapp','WhatsApp','+7 900 000-00-00','tel'],['email','Почта','name@mail.ru','email']];
 const $=id=>document.getElementById(id),fC=$('fContact'),T0=Date.now();let way='phone';
 $('fWay').innerHTML=WAYS.map(([k,l])=>`<button type="button" data-way="${k}" class="${k===way?'on':''}">${l}</button>`).join('');
@@ -257,7 +257,7 @@ $('lead').addEventListener('submit',async e=>{e.preventDefault();const msg=$('fM
   btn.disabled=true;btn.textContent='Отправляем…';
   try{if($('fHp').value||Date.now()-T0<3000)throw new Error('Не удалось отправить');
     if(!LEAD_TO)throw new Error('Приём заявок ещё не подключён');
-    const r=await fetch('https://formsubmit.co/ajax/'+LEAD_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Заявка с сайта: '+name,_template:'table',_captcha:'false','Имя':name,'Как связаться':WAYS.find(w=>w[0]===way)[1]+': '+contact,'Задача':$('fText').value.trim()||'не указана'})});
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:LEAD_TO,subject:'Заявка с сайта: '+name,from_name:'Braga&Studio','Имя':name,'Как связаться':WAYS.find(w=>w[0]===way)[1]+': '+contact,'Задача':$('fText').value.trim()||'не указана'})});
     const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw new Error('Не удалось отправить');
     $('lead').hidden=true;$('fDone').hidden=false}
   catch(er){msg.textContent=er.message+'. Попробуйте ещё раз через минуту.'}
