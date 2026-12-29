@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Braga&amp;Studio</title>
+<meta name="claude:search" content="Сайт-визитка студии разработки Braga&amp;Studio в стеклянном, кристаллическом стиле на тёмном фоне. Главный экран с кристаллом и четырьмя стеклянными карточками, в которые можно провалиться: услуги, живое демо личного кабинета кооператива, как мы работаем и форма заявки, где клиент оставляет свой контакт.">
+<meta name="theme-color" content="#06121a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06121a;--ink:#eaf6fb;--mut:#9bb6c2;--ice:#8fe9ff;--ice2:#c9f6ff;--acc:#ff8a5c;
+  --glass:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 55%,rgba(143,233,255,.06));
+  --edge:rgba(201,246,255,.22);--r:26px;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{overflow-x:clip}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Unbounded,Manrope,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+/* фон: статичное «северное сияние» без фильтров — не грузит видеокарту */
+.sky{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60vmax 45vmax at 85% 10%,rgba(56,189,248,.22),transparent 60%),
+  radial-gradient(50vmax 40vmax at 5% 90%,rgba(45,212,191,.16),transparent 60%),
+  radial-gradient(40vmax 30vmax at 50% 55%,rgba(99,140,255,.10),transparent 65%),
+  linear-gradient(180deg,#071822,#050d13)}
+.sky::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(201,246,255,.5) 1px,transparent 1.5px);background-size:120px 120px;opacity:.12}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px -20px rgba(0,0,0,.6)}
+/* шапка */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px)}
+.logo{font-size:18px;letter-spacing:.01em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{color:var(--ice)}
+.logo svg{width:30px;height:30px}
+.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);cursor:pointer;text-decoration:none;font-weight:600;white-space:nowrap;transition:transform .2s var(--ease),background .2s}
+.btn:hover{transform:translateY(-1px);background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06))}
+.btn.pri{background:linear-gradient(135deg,var(--ice2),var(--ice));color:#04202b;border-color:transparent}
+.btn:focus-visible,.card:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+/* главный экран */
+#home{min-height:100%;padding:96px max(4vw,16px) 40px;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 40px;align-items:center;transform-origin:50% 50%}
+.hero h1{font-size:clamp(34px,5vw,58px)}
+.hero h1 span{color:var(--ice)}
+.hero p{color:var(--mut);font-size:17px;max-width:520px;margin:18px 0 26px}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.crystal{width:100%;max-width:520px;justify-self:center;aspect-ratio:1;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(1.5deg)}}
+.cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{position:relative;overflow:hidden;text-align:left;padding:22px 20px 20px;min-height:200px;display:flex;flex-direction:column;gap:8px;cursor:pointer;border:1px solid var(--edge);transition:transform .3s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(201,246,255,.5)}
+.card::before{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;background:linear-gradient(135deg,rgba(201,246,255,.35),rgba(143,233,255,0) 60%);clip-path:polygon(50% 0,100% 35%,80% 100%,15% 85%,0 30%);opacity:.55;transition:transform .5s var(--ease)}
+.card:hover::before{transform:rotate(12deg) scale(1.1)}
+.card .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(143,233,255,.12);color:var(--ice);border:1px solid var(--edge)}
+.card h3{font-size:18px;margin-top:8px}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.card .go{font-weight:700;color:var(--ice);font-size:14px}
+.card.hot{background:linear-gradient(145deg,rgba(255,138,92,.22),rgba(255,255,255,.04) 60%)}
+.card.hot .ic{color:var(--acc);background:rgba(255,138,92,.14)}
+.card.hot .go{color:var(--acc)}
+/* разделы-«комнаты», в которые проваливаемся */
+.panel{position:fixed;inset:0;z-index:10;overflow-y:auto;overscroll-behavior:contain;background:
+  radial-gradient(50vmax 40vmax at 90% 0%,rgba(56,189,248,.18),transparent 60%),
+  radial-gradient(40vmax 30vmax at 0% 100%,rgba(45,212,191,.14),transparent 60%),
+  linear-gradient(180deg,#0a1f2b,#061118)}
+.panel[hidden]{display:none}
+.pin{max-width:1240px;margin:0 auto;padding:88px max(4vw,16px) 56px}
+.pin>h2{font-size:clamp(30px,4.4vw,48px);margin:14px 0 10px}
+.lead{color:var(--mut);font-size:17px;max-width:680px;margin:0 0 28px}
+.back{position:fixed;z-index:30;top:14px;left:max(4vw,16px)}
+body.in .top .logo{visibility:hidden}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tile{padding:20px}
+.tile h3{font-size:16px;margin:12px 0 8px}
+.tile p{margin:0;color:var(--mut);font-size:15px}
+.tile .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(143,233,255,.12);color:var(--ice)}
+.note{margin-top:18px;padding:18px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.note b{font-size:17px}.note span{color:var(--mut);flex:1 1 260px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.05);font-size:14px}
+.device{padding:12px;border-radius:30px}
+.device .bar{display:flex;align-items:center;gap:6px;padding:2px 8px 10px}
+.device .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
+.device .bar span{margin-left:10px;font-size:13px;color:var(--mut)}
+.device iframe{display:block;width:100%;height:min(74vh,760px);border:0;border-radius:20px;background:#eaf1f7}
+.drow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.step{padding:22px 20px}
+.step .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:600 18px Unbounded,sans-serif;color:#04202b;background:linear-gradient(135deg,var(--ice2),var(--ice));margin-bottom:14px}
+.step h3{font-size:17px;margin-bottom:8px}
+.step p{margin:0;color:var(--mut);font-size:15px}
+.step .t{display:inline-block;margin-top:12px;font-size:13px;color:var(--ice)}
+.form{padding:clamp(18px,3vw,30px);max-width:820px;display:grid;gap:16px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fl{display:grid;gap:8px;font-weight:600;font-size:15px}
+.opt{color:var(--mut);font-weight:400}
+.in{width:100%;font:16px Manrope,system-ui,sans-serif;color:var(--ink);background:rgba(4,20,28,.55);border:1px solid var(--edge);border-radius:14px;padding:12px 14px;min-height:48px;outline:0;transition:border-color .2s}
+.in:focus{border-color:var(--ice)}
+.in::placeholder{color:#6f8c98}
+textarea.in{resize:vertical;min-height:110px}
+.in.bad{border-color:var(--acc)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.05);cursor:pointer;font-size:14px;font-weight:600}
+.seg button.on{background:linear-gradient(135deg,var(--ice2),var(--ice));color:#04202b;border-color:transparent}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);cursor:pointer}
+.ck input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ice);flex:none}
+.frow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fmsg{font-size:14px;color:var(--acc)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.done{padding:34px 26px;max-width:820px;text-align:center}
+.done .n{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#04202b;background:linear-gradient(135deg,var(--ice2),var(--ice))}
+.done h3{font-size:22px;margin-bottom:8px}.done p{color:var(--mut);margin:0 0 18px}
+@media(max-width:640px){.f2{grid-template-columns:minmax(0,1fr)}}
+footer{grid-column:1/-1;color:var(--mut);font-size:14px;padding-top:8px;display:flex;gap:8px 18px;flex-wrap:wrap}
+@media(max-width:900px){#home{grid-template-columns:minmax(0,1fr)}.crystal{max-width:340px;order:-1;margin-top:-10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards,.steps{grid-template-columns:minmax(0,1fr)}.card{min-height:0}.crystal{max-width:260px}.top .btn{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+
+<header class="top">
+  <a class="logo" href="#" data-home><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fbff"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><polygon points="20,2 36,13 30,36 10,36 4,13" fill="url(#lg)"/><polygon points="20,2 26,16 20,36 14,16" fill="#fff" opacity=".35"/></svg><span>Braga<b>&amp;</b>Studio</span></a>
+  <span class="sp"></span>
+  <button class="btn pri" data-open="contact">Оставить заявку</button>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <h1>Делаем сайты и&nbsp;приложения <span>под&nbsp;вашу задачу</span></h1>
+    <p>Braga&amp;Studio — разработка под ключ: сайты, личные кабинеты, приложения для телефона, боты и автоматизация учёта. Любая идея — от первого наброска до запуска и поддержки.</p>
+    <div class="row"><button class="btn pri" data-open="demo">Посмотреть живое демо</button><button class="btn" data-open="services">Что мы умеем</button></div>
+  </section>
+
+  <svg class="crystal" viewBox="0 0 400 400" aria-hidden="true">
+    <defs>
+      <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fdff"/><stop offset="1" stop-color="#7dd9f5"/></linearGradient>
+      <linearGradient id="c2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc8ec"/><stop offset="1" stop-color="#0f4c66"/></linearGradient>
+      <linearGradient id="c3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6f1ff"/><stop offset="1" stop-color="#2a8fb5"/></linearGradient>
+      <linearGradient id="c4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd2bf"/><stop offset="1" stop-color="#ff7a4a"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#8fe9ff" stop-opacity=".45"/><stop offset="1" stop-color="#8fe9ff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="200" cy="210" r="190" fill="url(#glow)"/>
+    <ellipse cx="200" cy="356" rx="130" ry="16" fill="#000" opacity=".35"/>
+    <!-- малый кристалл слева -->
+    <polygon points="92,190 122,168 140,250 110,350 78,330 70,250" fill="url(#c2)"/>
+    <polygon points="92,190 122,168 140,250 104,262" fill="url(#c3)"/>
+    <polygon points="70,250 104,262 110,350 78,330" fill="#0b3a4f" opacity=".7"/>
+    <!-- главный кристалл -->
+    <polygon points="200,40 262,120 250,330 200,362 150,330 138,120" fill="url(#c2)"/>
+    <polygon points="200,40 262,120 200,150" fill="url(#c1)"/>
+    <polygon points="200,40 200,150 138,120" fill="#e9fbff" opacity=".85"/>
+    <polygon points="138,120 200,150 200,362 150,330" fill="url(#c3)"/>
+    <polygon points="262,120 250,330 200,362 200,150" fill="#145f80" opacity=".85"/>
+    <polyline points="200,40 200,150 200,362" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+    <polyline points="138,120 200,150 262,120" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+    <!-- кристалл справа, тёплый акцент -->
+    <polygon points="300,170 336,200 330,330 296,352 268,320 272,206" fill="url(#c4)"/>
+    <polygon points="300,170 336,200 304,214 272,206" fill="#fff3ec" opacity=".85"/>
+    <polygon points="304,214 336,200 330,330 296,352" fill="#c24a22" opacity=".55"/>
+    <!-- блики -->
+    <polygon points="168,170 178,176 176,300 166,292" fill="#fff" opacity=".35"/>
+    <circle cx="226" cy="96" r="4" fill="#fff"/><circle cx="318" cy="186" r="3" fill="#fff"/>
+  </svg>
+
+  <nav class="cards" aria-label="Разделы">
+    <button class="card glass" data-open="services"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><h3>Что делаем</h3><p>Сайты, кабинеты, приложения, боты и автоматизация — всё под ключ.</p><span class="go">Провалиться →</span></button>
+    <button class="card glass hot" data-open="demo"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Живое демо</h3><p>Личный кабинет садового кооператива — нажимайте всё, это работает.</p><span class="go">Открыть демо →</span></button>
+    <button class="card glass" data-open="process"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></span><h3>Как работаем</h3><p>Четыре шага от разговора до запуска. Без сюрпризов в цене и сроках.</p><span class="go">Провалиться →</span></button>
+    <button class="card glass" data-open="contact"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Оставить заявку</h3><p>Оставьте контакт — мы сами свяжемся, предложим решение и покажем демо.</p><span class="go">Оставить →</span></button>
+  </nav>
+  <footer><span>© Braga&amp;Studio</span><span>Разработка сайтов и приложений</span></footer>
+</main>
+
+<button class="btn back" id="back" hidden>← Назад</button>
+
+<section class="panel" id="p-services" hidden><div class="pin">
+  <h2>Сделаем что угодно для&nbsp;вас</h2>
+  <p class="lead">Беремся за любую цифровую задачу: от простого сайта до системы, которая ведёт учёт за вас. Вот что мы делаем чаще всего.</p>
+  <div class="grid" id="svc"></div>
+  <div class="note glass"><b>Не нашли своё?</b><span>Опишите задачу своими словами — придумаем и сделаем. Сначала покажем демо, потом разрабатываем.</span><button class="btn pri" data-open="contact">Оставить заявку</button></div>
+</div></section>
+
+<section class="panel" id="p-demo" hidden><div class="pin">
+  <h2>Личный кабинет кооператива</h2>
+  <p class="lead">Наш реальный проект в демо-версии: председатель ведёт ведомость взносов и кассу, участники видят свои долги, голосуют и пишут заявления. Данные тестовые — нажимайте что угодно, всё сохраняется только у вас в браузере.</p>
+  <div class="chips" id="feat"></div>
+  <div class="device glass"><div class="bar"><i></i><i></i><i></i><span>Демо · вход как председатель или участник</span></div><iframe id="demoFrame" title="Демо личного кабинета кооператива" loading="lazy"></iframe></div>
+  <div class="drow"><a class="btn pri" href="demo.html" target="_blank" rel="noopener">Открыть демо на весь экран</a><button class="btn" data-open="contact">Хочу такое же</button></div>
+</div></section>
+
+<section class="panel" id="p-process" hidden><div class="pin">
+  <h2>Как мы работаем</h2>
+  <p class="lead">Сначала вы видите результат, потом платите за разработку. Всё прозрачно на каждом шаге.</p>
+  <div class="steps" id="steps"></div>
+  <div class="note glass"><b>После запуска не пропадаем.</b><span>Дорабатываем по вашим просьбам, следим за работой сайта, добавляем новое — как с кабинетом кооператива: частичные оплаты и кассовые ордера появились по просьбе председателя.</span></div>
+</div></section>
+
+<section class="panel" id="p-contact" hidden><div class="pin">
+  <h2>Оставьте заявку</h2>
+  <p class="lead">Оставьте контакт и пару слов о задаче — мы сами свяжемся, предложим решение и сроки.</p>
+  <form class="form glass" id="lead" novalidate>
+    <div class="f2">
+      <label class="fl">Как вас зовут<input class="in" id="fName" name="name" autocomplete="name" maxlength="80" placeholder="Например, Анна" required></label>
+      <div class="fl">Как с вами связаться
+        <div class="seg" id="fWay"></div>
+        <input class="in" id="fContact" name="contact" maxlength="120" required>
+      </div>
+    </div>
+    <label class="fl">Что нужно сделать <span class="opt">— можно коротко</span><textarea class="in" id="fText" name="text" rows="4" maxlength="2000" placeholder="Например: сайт для кафе с меню и бронированием столиков"></textarea></label>
+    <input type="text" name="website" id="fHp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <label class="ck"><input type="checkbox" id="fOk"><span>Согласен(на) на обработку моих данных, чтобы со мной связались по этой заявке. Заявка передаётся письмом через сервис FormSubmit</span></label>
+    <div class="frow"><button class="btn pri" id="fSend" type="submit">Отправить заявку</button><span class="fmsg" id="fMsg" role="status"></span></div>
+  </form>
+  <div class="done glass" id="fDone" hidden><div class="n">✓</div><h3>Заявка отправлена</h3><p>Спасибо! Мы свяжемся с вами в ближайшее время.</p><button class="btn" data-home>На главную</button></div>
+</div></section>
+
+<script>
+{
+
+const ic=p=>`<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+const SVC=[
+  ['<path d="M3 5h18v14H3zM3 9h18"/>','Сайты и лендинги','Визитки, сайты компаний, промо-страницы. Красиво, быстро, удобно с телефона.'],
+  ['<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>','Личные кабинеты','Вход для клиентов и сотрудников, роли, свои данные у каждого — как в кабинете кооператива.'],
+  ['<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>','Приложения для телефона','Устанавливаются на экран как приложение, работают без магазина, присылают уведомления.'],
+  ['<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>','Боты','Telegram и другие мессенджеры: заявки, напоминания, рассылки, ответы клиентам.'],
+  ['<path d="M4 4h16v16H4zM4 9h16M9 4v16"/>','Учёт и документы','Ведомости, касса, ПКО и РКО, отчёты в Excel и Word — сами заполняются из данных.'],
+  ['<path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2"/>','Оплата и интеграции','QR-коды для оплаты, загрузка банковских выписок, связь с вашими сервисами.'],
+  ['<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>','CRM и внутренние системы','Заявки, клиенты, задачи, склад — система под ваш процесс, а не наоборот.'],
+  ['<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/>','Поддержка и доработка','Возьмём ваш готовый сайт, починим, ускорим и добавим нужное.']];
+document.getElementById('svc').innerHTML=SVC.map(([p,t,d])=>`<div class="tile glass">${ic(p)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('feat').innerHTML=['Ведомость взносов','Оплата частями','Касса с ПКО и РКО','Голосования и собрания','Заявления','Справки','Уведомления на телефон','Работает как приложение'].map(x=>`<span class="chip">${x}</span>`).join('');
+document.getElementById('steps').innerHTML=[
+  ['Разговор','Слушаем задачу, задаём вопросы, предлагаем, как лучше сделать.','1 день'],
+  ['Демо','Собираем рабочее демо — вы трогаете руками, а не смотрите картинки.','от 3 дней'],
+  ['Разработка','Доводим до готового: данные, вход, дизайн, документы.','от 1 недели'],
+  ['Запуск','Ставим на хостинг, подключаем домен, учим пользоваться и поддерживаем.','и дальше']
+].map(([t,d,s],i)=>`<div class="step glass"><div class="n">${i+1}</div><h3>${t}</h3><p>${d}</p><span class="t">${s}</span></div>`).join('');
+/* форма заявки: приходит письмом на почту через FormSubmit. LEAD_TO — почта или код, который выдаёт FormSubmit */
+const LEAD_TO='';
+const WAYS=[['phone','Телефон','+7 900 000-00-00','tel'],['telegram','Telegram','@ваш_ник','text'],['whatsapp','WhatsApp','+7 900 000-00-00','tel'],['email','Почта','name@mail.ru','email']];
+const $=id=>document.getElementById(id),fC=$('fContact'),T0=Date.now();let way='phone';
+$('fWay').innerHTML=WAYS.map(([k,l])=>`<button type="button" data-way="${k}" class="${k===way?'on':''}">${l}</button>`).join('');
+const setWay=k=>{way=k;const w=WAYS.find(x=>x[0]===k);fC.placeholder=w[2];fC.type=w[3];fC.inputMode=w[3]==='tel'?'tel':w[3]==='email'?'email':'text';
+  document.querySelectorAll('#fWay button').forEach(b=>b.classList.toggle('on',b.dataset.way===k))};setWay(way);
+$('fWay').addEventListener('click',e=>{const b=e.target.closest('[data-way]');if(b){setWay(b.dataset.way);fC.focus()}});
+const okContact=v=>way==='email'?/^\S+@\S+\.\S+$/.test(v):way==='telegram'?/^@?[A-Za-z0-9_]{4,32}$/.test(v)||/\d{10,}/.test(v.replace(/\D/g,'')):v.replace(/\D/g,'').length>=10;
+$('lead').addEventListener('input',e=>e.target.classList.remove('bad'));
+$('lead').addEventListener('submit',async e=>{e.preventDefault();const msg=$('fMsg'),btn=$('fSend'),name=$('fName').value.trim(),contact=fC.value.trim();msg.textContent='';
+  if(!name){$('fName').classList.add('bad');$('fName').focus();return msg.textContent='Напишите, как вас зовут'}
+  if(!okContact(contact)){fC.classList.add('bad');fC.focus();return msg.textContent=way==='email'?'Проверьте адрес почты':way==='telegram'?'Напишите ник в Telegram или номер':'Проверьте номер телефона'}
+  if(!$('fOk').checked)return msg.textContent='Отметьте согласие на обработку данных';
+  if(location.protocol==='file:')return msg.textContent='Форма начнёт отправлять заявки, когда сайт будет на хостинге';
+  btn.disabled=true;btn.textContent='Отправляем…';
+  try{if($('fHp').value||Date.now()-T0<3000)throw new Error('Не удалось отправить');
+    if(!LEAD_TO)throw new Error('Приём заявок ещё не подключён');
+    const r=await fetch('https://formsubmit.co/ajax/'+LEAD_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Заявка с сайта: '+name,_template:'table',_captcha:'false','Имя':name,'Как связаться':WAYS.find(w=>w[0]===way)[1]+': '+contact,'Задача':$('fText').value.trim()||'не указана'})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true')throw new Error('Не удалось отправить');
+    $('lead').hidden=true;$('fDone').hidden=false}
+  catch(er){msg.textContent=er.message+'. Попробуйте ещё раз через минуту.'}
+  finally{btn.disabled=false;btn.textContent='Отправить заявку'}});
+
+/* «провалиться» в раздел: карточка раскрывается в полный экран, главная уходит вглубь */
+const home=document.getElementById('home'),back=document.getElementById('back'),E='cubic-bezier(.2,.8,.2,1)';
+const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=null,from=null;
+const rectClip=r=>`inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 26px)`;
+function open(id,el,push=true){
+  const p=document.getElementById('p-'+id);if(!p||cur===id)return;
+  if(cur)close(false,true);
+  from=el&&home.contains(el)?el:document.querySelector(`.card[data-open="${id}"]`);
+  const r=from.getBoundingClientRect();
+  p.hidden=false;p.scrollTop=0;back.hidden=false;cur=id;document.body.classList.add('in');
+  if(id==='demo'){const f=document.getElementById('demoFrame');if(!f.src)f.src='demo.html'}
+  if(push)history.pushState({id},'','#'+id);
+  if(quiet||!r.width){home.style.visibility='hidden';return}
+  home.style.transformOrigin=`${r.left+r.width/2}px ${r.top+r.height/2+scrollY}px`;
+  home.animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.35)',opacity:0}],{duration:520,easing:E,fill:'forwards'}).onfinish=e=>{if(cur){home.style.visibility='hidden';e.target.cancel()}};
+  p.animate([{clipPath:rectClip(r)},{clipPath:'inset(0 0 0 0 round 0px)'}],{duration:560,easing:E});
+  p.firstElementChild.animate([{opacity:0,transform:'translateY(24px) scale(.98)'},{opacity:1,transform:'none'}],{duration:520,delay:120,easing:E,fill:'backwards'});
+  back.animate([{opacity:0},{opacity:1}],{duration:300,delay:250,fill:'backwards'});
+}
+function close(pop=false,instant=false){
+  if(!cur)return;const p=document.getElementById('p-'+cur);cur=null;back.hidden=true;document.body.classList.remove('in');
+  home.style.visibility='';home.getAnimations().forEach(a=>a.cancel());
+  if(!pop)history.pushState(null,'',location.pathname+location.search);
+  if(quiet||instant||!from){p.hidden=true;return}
+  const r=from.getBoundingClientRect();
+  home.animate([{transform:'scale(1.35)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:480,easing:E});
+  p.animate([{clipPath:'inset(0 0 0 0 round 0px)',opacity:1},{clipPath:rectClip(r),opacity:.2}],{duration:460,easing:E}).onfinish=()=>{if(!cur||cur!==p.id.slice(2))p.hidden=true};
+}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){e.preventDefault();open(o.dataset.open,o);return}
+  if(e.target.closest('[data-home]')){e.preventDefault();close()}
+});
+back.addEventListener('click',()=>close());
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('popstate',()=>{const id=location.hash.slice(1);if(id&&document.getElementById('p-'+id))open(id,null,false);else close(true)});
+const start=location.hash.slice(1);if(start&&document.getElementById('p-'+start))requestAnimationFrame(()=>open(start,null,false));
+}
+</script>
+</body>
+</html>
